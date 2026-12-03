@@ -1,61 +1,52 @@
-# Fluffy Giggle
-Fluffy Giggle is a tool designed to sync agent status between Timetastic and HaloPSA. This allows for synchronization of agent availability from TimeTasic to HTasSA.
+# Timetastic to HaloPSA Sync
+
+A small PHP script that copies staff leave from Timetastic into HaloPSA, so agents on leave are marked as unavailable in Halo without anyone updating their status by hand each morning.
 
 ## Features
 
-- **Sync Agent Status:** Automatically syncs agent status from Timetastic to HaloPSA.
-- **Real-time Updates:** Ensures that any changes in Timetastic are reflected immediately in HaloPSA.
-- **Simple Configuration:** Easy to configure and deploy.
+- **Sync agent status:** marks HaloPSA agents as off when Timetastic shows them on leave.
+- **Half-day leave:** handles half-day bookings.
+- **Simple setup:** plain PHP, no other dependencies.
 
 ## Installation
 
-1. **Clone the Repository:**
-    ```sh
-    git clone https://github.com/SandTugBoat85/fluffy-giggle.git
-    cd fluffy-giggle
-    ```
+1. Clone the repository:
 
-2. **Dependencies:**
-    Ensure you have PHP installed on your system. No additional dependencies are required.
+```sh
+git clone https://github.com/KevinWiblin/timetastic-halo-sync.git
+cd timetastic-halo-sync
+```
+
+2. Make sure PHP is installed. Nothing else is needed.
 
 ## Configuration
-1. **Edit Configuration Files:**
 
-    Update the configuration files located in the 'config' directory to match your Timetastic and HaloPSA settings.
-
-2. **Mapping:**
-
-    Configure the mappings in the mappings directory to align leave statuses and user/agent IDs between Timetastic and HaloPSA.
+1. Use `config/config-example.php` as the template for your Timetastic and HaloPSA settings.
+2. Set up the mappings in the `mappings` directory to match leave types and user/agent IDs between Timetastic and HaloPSA.
 
 ## Usage
-Run the Sync Script:
+
+Run the sync script:
 
 ```sh
 php sync-status.php
 ```
 
-Scheduling:
-
-For continuous synchronization, consider setting up a cron job or a scheduled task to run the script at your desired intervals.
+To keep statuses up to date, run it on a schedule with cron or Windows Task Scheduler.
 
 ## Known issues
-1. If TimeTastic returns > 99 entries then only the first 99 are processed (This was thrown together for a 35 user busines)
-2. ~~If a user is recorded in TimeTastic for 1/2 a day then they are treated as if they are off for the whole day.~~
-3. All agents are marked off with status 5 in HaloPSA
 
-## Contribution
-Contributions are welcome! Please follow these steps:
+1. Only the first 99 Timetastic entries are processed. It was written for a 35-user business.
+2. All agents on leave are set to status 5 in HaloPSA.
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Commit your changes (`git commit -am 'Add new feature'`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Create a new Pull Request.
+## Contributing
 
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
+Issues and pull requests are welcome.
 
-## Contact
-For any questions or issues, please open an issue in the repository.
+## Licence
 
-Note: This project is not affiliated with [Timetastic](https://timetastic.co.uk/) or [HaloPSA](https://halopsa.com/). It is an independent tool thown together by someone that was asked to to facilitate the sync of status' between the two platforms **manually** each morning.
+MIT. See the LICENSE file for details.
+
+## Disclaimer
+
+This project is not affiliated with [Timetastic](https://timetastic.co.uk/) or [HaloPSA](https://halopsa.com/). It was written to replace a manual morning job of copying leave from one system to the other.
